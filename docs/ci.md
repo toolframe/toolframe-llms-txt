@@ -55,7 +55,7 @@ To check workflow and shell syntax locally, install
 [actionlint](https://github.com/rhysd/actionlint) 1.7.12 and run:
 
 ```sh
-actionlint .github/workflows/ci.yml .github/workflows/publish.yml
+actionlint .github/workflows/*.yml
 bash -n scripts/ci.sh
 git diff --check
 ```
@@ -76,6 +76,15 @@ run on the upstream repository, this is the upstream owner, never the PR
 author's owner. The SDK checkout is fixed to the full commit above. There is
 no `pull_request_target` execution or shared reusable-workflow concurrency
 group that could cancel the publish caller.
+
+Package validation checks Ruff lint and formatting. Dispatch `quality.yml`
+for a separate lint check.
+
+After package validation, `ci.yml` passes its distribution artifact to
+`compatibility.yml`. The minimum and latest supported SDKs each install and
+test that wheel. Publishing waits for both SDK checks and uploads the same
+distributions. A weekly run builds a wheel and checks the latest compatible
+SDK. A manual compatibility run builds one wheel for both SDK versions.
 
 `publish.yml` publishes to PyPI only on manual dispatch. It first requires
 `GITHUB_REF` to equal `refs/tags/v<project.version>` exactly; branch runs and

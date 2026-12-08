@@ -38,12 +38,9 @@ jobs:
     permissions:
       contents: read
 
-  compatibility:
-    uses: ./.github/workflows/compatibility.yml
-
   publish:
     name: Publish validated distributions
-    needs: [validate, compatibility]
+    needs: validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:

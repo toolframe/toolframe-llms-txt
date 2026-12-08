@@ -58,3 +58,9 @@ jobs:
             ${{ runner.temp }}/toolframe-llms-txt-dist/*.tar.gz
           if-no-files-found: error
           retention-days: 7
+
+  compatibility:
+    needs: validate
+    uses: ./.github/workflows/compatibility.yml
+    with:
+      wheel-artifact: python-distributions
