@@ -57,8 +57,10 @@ git -C "$sdk_repo" archive "$sdk_revision" | tar -x -C "$workspace/toolframe-sdk
 cd "$workspace/toolframe-llms-txt"
 bash -n scripts/ci.sh
 uv sync --locked --group dev --python "$python"
-.venv/bin/ruff check src tests scripts
-.venv/bin/ruff format --check src tests scripts
+if [[ ${TOOLFRAME_CI_RUFF_CHECKED:-0} != 1 ]]; then
+  .venv/bin/ruff check src tests scripts
+  .venv/bin/ruff format --check src tests scripts
+fi
 .venv/bin/python -m pytest -q
 
 # uv builds a wheel from the newly built sdist when neither format is selected.
