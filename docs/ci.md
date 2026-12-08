@@ -77,8 +77,9 @@ author's owner. The SDK checkout is fixed to the full commit above. There is
 no `pull_request_target` execution or shared reusable-workflow concurrency
 group that could cancel the publish caller.
 
-Package validation checks Ruff lint and formatting. Dispatch `quality.yml`
-for a separate lint check.
+Package CI runs the Ruff hooks on tracked files, including Python scripts
+with a shebang and no filename extension. Dispatch `quality.yml` to run the
+same hooks separately.
 
 After package validation, `ci.yml` passes its distribution artifact to
 `compatibility.yml`. The minimum and latest supported SDKs each install and

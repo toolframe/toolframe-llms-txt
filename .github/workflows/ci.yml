@@ -47,7 +47,9 @@ jobs:
 
       - name: Run isolated local validation
         working-directory: toolframe-llms-txt
-        run: bash scripts/ci.sh ../toolframe-sdk "$RUNNER_TEMP/toolframe-llms-txt-dist"
+        run: |
+          uvx prek==0.5.5 run ruff-check ruff-format --all-files --show-diff-on-failure
+          TOOLFRAME_CI_RUFF_CHECKED=1 bash scripts/ci.sh ../toolframe-sdk "$RUNNER_TEMP/toolframe-llms-txt-dist"
 
       - name: Save validated distributions
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
