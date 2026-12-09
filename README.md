@@ -18,7 +18,7 @@ The provider serves the accepted `llms.document` resources supplied by business 
 In a running [Toolframe application](https://github.com/toolframe/toolframe-core#readme):
 
 ```sh
-toolframe --home APP plugin add pypi:toolframe-llms-txt==0.3.1 --enable
+toolframe --home APP plugin add 'pypi:toolframe-llms-txt>=0.3.0,<0.4' --enable
 ```
 
 Use Python 3.14+ and a compatible SDK. Add a plugin that declares an llms document,
