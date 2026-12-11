@@ -64,7 +64,9 @@ async def test_definition_and_http_lifecycle(context):
         "provider_kind": "llms",
         "config_schema": {
             "type": "object",
-            "properties": {"intro": {"type": "string", "default": ""}},
+            "properties": {
+                "intro": {"type": "string", "default": "", "x-toolframe-env": True},
+            },
             "additionalProperties": False,
         },
         "requires": {},
@@ -88,6 +90,29 @@ async def test_definition_and_http_lifecycle(context):
     finally:
         await provider.dispose()
     assert provider.server.task is not None and provider.server.task.done()
+
+
+@pytest.mark.parametrize(
+    ("intro", "expected"),
+    [
+        ("Start here", "Start here\n\n- [Guide](/llms/alpha/guide.md)"),
+        ("", "- [Guide](/llms/alpha/guide.md)"),
+    ],
+)
+@pytest.mark.asyncio
+async def test_index_renders_configured_intro(context, intro, expected):
+    context.config["intro"] = intro
+    provider = LlmsProvider(context)
+    await provider.activate()
+    try:
+        await provider.prepare([owned("alpha", "guide", title="Guide")], "ready")
+        await provider.commit("ready")
+        async with httpx.AsyncClient(
+            base_url=provider.server.url, trust_env=False
+        ) as client:
+            assert (await client.get("/llms.txt")).text == expected
+    finally:
+        await provider.dispose()
 
 
 @pytest.mark.asyncio
