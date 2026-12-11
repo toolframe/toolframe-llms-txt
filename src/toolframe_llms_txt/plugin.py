@@ -171,7 +171,9 @@ plugin = PluginDefinition(
     authorization=AuthorizationSpec(),
     config_schema={
         "type": "object",
-        "properties": {"intro": {"type": "string", "default": ""}},
+        "properties": {
+            "intro": {"type": "string", "default": "", "x-toolframe-env": True},
+        },
         "additionalProperties": False,
     },
 )
