@@ -13,6 +13,8 @@
 Publish plugin documentation at `/llms.txt` and linked Markdown URLs.
 The provider serves the accepted `llms.document` resources supplied by business plugins.
 
+[Toolframe Docs](https://toolframe.github.io/toolframe-docs/) · [Publish Markdown guides for agents](https://toolframe.github.io/toolframe-docs/plugins/llms-txt/)
+
 ## Quick start
 
 In a running [Toolframe application](https://github.com/toolframe/toolframe-core#readme):
